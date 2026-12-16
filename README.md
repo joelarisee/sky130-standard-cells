@@ -2,6 +2,8 @@
 
 Seventeen standard cells and an 8-bit ripple carry adder, drawn by hand in the open SKY130 (130 nm) process with Cadence Virtuoso. Every layout has 0 DRC results in 279 checks and is LVS clean.
 
+![8-bit adder layout](images/adder_layout.png)
+
 ## Cells
 
 | Cell | Sizes |
@@ -25,11 +27,19 @@ Average of rising and falling delay, simulated in Spectre. The full sweep from 1
 | NOR2X1 | 63.4 ps | 185.8 ps |
 | NOR3X1 | 94.2 ps | 224.6 ps |
 
+![Delay against load for every cell](images/delay_vs_load.png)
+
 Larger cells are less sensitive to load. NOR gates are slowest because their PMOS devices are in series.
 
 ## 8-bit adder
 
 Eight 28-transistor mirror adders form the carry chain, placed in two rows of four with shared supply rails. The one-bit adder matches the truth table for all eight input combinations.
+
+![Adder simulation](images/adder_simulation.jpg)
+
+One-bit adder, all eight input combinations:
+
+![One-bit adder simulation](images/one_bit_adder_simulation.png)
 
 ## Limits
 
